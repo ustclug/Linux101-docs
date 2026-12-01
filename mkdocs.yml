@@ -53,6 +53,8 @@ markdown_extensions:
           format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.inlinehilite
   - pymdownx.keys
+  - pymdownx.tilde:
+      subscript: false
   - markdown.extensions.def_list
   - toc:
       permalink: true
