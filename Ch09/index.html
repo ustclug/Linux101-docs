@@ -2196,12 +2196,14 @@
 <li><code>-n</code>：显示匹配到内容的行号</li>
 <li><code>-v</code>：显示不被匹配到的行</li>
 <li><code>-i</code>：忽略字符大小写</li>
-<li><code>-R</code>：递归搜索目录下的所有文件</li>
+<li><code>-r</code>：递归搜索目录下的所有文件（不跟随软链接）</li>
+<li><code>-R</code>：递归搜索目录下的所有文件（跟随软链接）</li>
 </ul>
-<div class="highlight"><pre><span></span><code><span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"^man</span>$<span class="s2">"</span><span class="w">  </span><span class="c1"># 搜索内容仅含 man 的行，并且显示行号</span>
-<span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"[a-z]\|[0-9]"</span><span class="w">  </span><span class="c1"># 搜索不含小写字母和数字的行</span>
-<span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iv<span class="w"> </span><span class="s2">"[A-Z]\|[0-9]"</span><span class="w">  </span><span class="c1"># 搜索不含字母和数字的行</span>
-<span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-R<span class="w"> </span><span class="s2">"man"</span><span class="w">  </span><span class="c1"># 递归搜索 /bin 下所有文件中含有 man 的行</span>
+<div class="highlight"><pre><span></span><code><span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-n<span class="w"> </span><span class="s2">"^man</span>$<span class="s2">"</span><span class="w">  </span><span class="c1"># 搜索 ls 输出内容中恰好为 man 的行，并显示行号。</span>
+<span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-v<span class="w"> </span><span class="s2">"[a-z]\|[0-9]"</span><span class="w">  </span><span class="c1"># 搜索 ls 输出内容中不含小写字母和数字的行</span>
+<span class="gp">$ </span>ls<span class="w"> </span>/bin<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-iv<span class="w"> </span><span class="s2">"[A-Z]\|[0-9]"</span><span class="w">  </span><span class="c1"># 搜索 ls 输出内容中不含字母和数字的行</span>
+<span class="gp">$ </span>grep<span class="w"> </span>-r<span class="w"> </span><span class="s2">"man"</span><span class="w"> </span>/etc<span class="w">  </span><span class="c1"># 递归搜索 /etc 下所有文件中含有 man 的行（不跟随软链接）</span>
+<span class="gp">$ </span>grep<span class="w"> </span>-R<span class="w"> </span><span class="s2">"man"</span><span class="w"> </span>/etc<span class="w">  </span><span class="c1"># 递归搜索 /etc 下所有文件中含有 man 的行（跟随软链接）</span>
 </code></pre></div>
 <h3 id="sed">sed<a class="headerlink" href="#sed" title="Permanent link">&para;</a></h3>
 <p>sed 全称 Stream EDitor，即流编辑器，可以方便地对文件的内容进行逐行处理。sed 每次从文件中读取一行，然后使用指定的命令进行操作，操作完成后输出结果。</p>
